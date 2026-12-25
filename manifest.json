@@ -1,0 +1,20 @@
+{
+  "name": "برنامه جامع کارآفرینی، مطالعه و توسعه فردی",
+  "short_name": "برنامه ۱۰ ساله",
+  "description": "وب‌اپلیکیشن مدیریت کسب‌وکار (۷ تا ۱۹)، یادگیری مهارت‌ها، کتابخانه و تقویم ۱۰ ساله شمسی و میلادی",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1B365D",
+  "theme_color": "#1B365D",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

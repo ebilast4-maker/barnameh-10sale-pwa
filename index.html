@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>برنامه جامع کارآفرینی، مطالعه و توسعه فردی (۱۰ ساله)</title>
+  <meta name="theme-color" content="#1B365D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="برنامه ۱۰ ساله" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --primary: #1B365D;
+      --primary-light: #2C5282;
+      --teal: #2C7A7B;
+      --text: #1a202c;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, "Vazirmatn", sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.5; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 16px 14px 14px; position: sticky; top: 0; z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    header h1 { font-size: 15px; font-weight: bold; }
+    header p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+    .btn-install {
+      background: #38B2AC; color: #fff; border: none; border-radius: 10px;
+      padding: 7px 11px; font-size: 11px; font-weight: bold; cursor: pointer; white-space: nowrap;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--surface); border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 14px; color: var(--primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: bold; color: var(--primary); }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .progress-bar { background: #e2e8f0; border-radius: 99px; height: 9px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { background: var(--teal); height: 100%; width: 0%; transition: width .3s ease; }
+
+    .week-nav { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .week-nav button {
+      background: var(--surface); border: 1px solid var(--border); color: var(--primary);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .week-label { font-size: 12px; font-weight: bold; color: var(--primary); text-align: center; }
+
+    .days-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .day-pill {
+      min-width: 82px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 6px; text-align: center; cursor: pointer; flex-shrink: 0;
+    }
+    .day-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .day-pill .d-name { font-size: 12px; font-weight: bold; }
+    .day-pill .d-jalali { font-size: 10px; margin-top: 2px; opacity: 0.9; }
+    .day-pill .d-greg { font-size: 9px; opacity: 0.7; }
+
+    .task-group-title { font-size: 12px; font-weight: bold; color: var(--teal); margin: 10px 0 6px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 6px; background: #fcfdff; cursor: pointer;
+    }
+    .task-item.done { background: #f0fff4; border-color: #c6f6d5; opacity: 0.85; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); }
+    .task-text { font-size: 12px; flex: 1; }
+    .task-time { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
+
+    .row-form { display: flex; gap: 6px; margin-top: 8px; }
+    input[type="text"], select {
+      flex: 1; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); font-size: 12px; background: #fff;
+    }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; cursor: pointer; font-weight: bold;
+    }
+    .btn-teal { background: var(--teal); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+
+    .heatmap { display: grid; grid-template-columns: repeat(13, 1fr); gap: 4px; margin-top: 10px; }
+    .hm-cell {
+      aspect-ratio: 1; border-radius: 4px; background: #e2e8f0; font-size: 8px;
+      display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer;
+    }
+    .hm-l1 { background: #9ae6b4; color: #1a202c; }
+    .hm-l2 { background: #48bb78; }
+    .hm-l3 { background: #2f855a; }
+    .hm-l4 { background: #1B365D; }
+
+    .book-item { border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .book-title { font-size: 12px; font-weight: bold; }
+    .book-meta { font-size: 10px; color: var(--muted); }
+    .badge { font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: bold; white-space: nowrap; }
+    .b-p1 { background: #c6f6d5; color: #22543d; }
+    .b-p2 { background: #bee3f8; color: #2a4365; }
+    .b-p3 { background: #fefcbf; color: #744210; }
+    .b-p4 { background: #e2e8f0; color: #2d3748; }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 2px 8px; z-index: 50;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 0;
+    }
+    .nav-btn.active { color: var(--primary); font-weight: bold; }
+    .nav-btn span.ico { font-size: 17px; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>برنامه جامع کارآفرینی و توسعه فردی</h1>
+      <p id="today-banner">در حال بارگذاری تاریخ امروز...</p>
+    </div>
+    <button id="installBtn" class="btn-install" onclick="triggerInstall()">📲 نصب اپ</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="tab-dash" class="tab-page active">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="stat-week-pct">0%</div>
+        <div class="stat-label">پیشرفت این هفته</div>
+        <div class="progress-bar"><div class="progress-fill" id="bar-week"></div></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="stat-books-done">0 / 0</div>
+        <div class="stat-label">کتاب‌های تکمیل‌شده</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>برنامه سریع امروز</h2>
+      <div id="dash-today-tasks"></div>
+    </div>
+    <div class="card">
+      <h2>خلاصه دوره‌های مهارتی</h2>
+      <div id="dash-courses"></div>
+    </div>
+  </div>
+
+  <div id="tab-week" class="tab-page">
+    <div class="week-nav">
+      <button onclick="shiftWeek(-1)">→ هفته قبل</button>
+      <div class="week-label" id="week-title">هفته جاری</div>
+      <button onclick="shiftWeek(1)">هفته بعد ←</button>
+    </div>
+    <div style="text-align:center; margin-bottom:8px;">
+      <button class="btn btn-outline" style="padding:4px 10px; font-size:11px;" onclick="goToday()">برگشت به امروز</button>
+    </div>
+    <div class="days-bar" id="days-bar"></div>
+    <div class="card">
+      <h2 id="selected-day-heading">تسک‌های روز</h2>
+      <div id="day-tasks-container"></div>
+      <div class="row-form">
+        <input type="text" id="custom-task-input" placeholder="افزودن تسک جدید برای این روز..." />
+        <button class="btn btn-teal" onclick="addCustomTask()">افزودن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-books" class="tab-page">
+    <div class="card">
+      <h2>کتابخانه و اولویت‌بندی</h2>
+      <div class="row-form" style="margin-bottom:8px;">
+        <input type="text" id="book-search" placeholder="جستجو در نام کتاب..." oninput="renderBooks()" />
+        <select id="book-filter" onchange="renderBooks()" style="max-width:120px;">
+          <option value="all">همه اولویت‌ها</option>
+          <option value="1">اولویت ۱ (حیاتی)</option>
+          <option value="2">اولویت ۲ (بالا)</option>
+          <option value="3">اولویت ۳ (متوسط)</option>
+          <option value="4">اولویت ۴ (تکمیلی)</option>
+        </select>
+      </div>
+      <div id="books-list"></div>
+      <div class="row-form">
+        <input type="text" id="new-book-title" placeholder="نام کتاب جدید..." />
+        <select id="new-book-prio" style="max-width:95px;">
+          <option value="1">اولویت ۱</option>
+          <option value="2">اولویت ۲</option>
+          <option value="3">اولویت ۳</option>
+          <option value="4">اولویت ۴</option>
+        </select>
+        <button class="btn" onclick="addBook()">+ ثبت</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-courses" class="tab-page">
+    <div class="card">
+      <h2>پیگیری دوره‌ها و مهارت‌ها</h2>
+      <div id="courses-list"></div>
+    </div>
+  </div>
+
+  <div id="tab-calendar" class="tab-page">
+    <div class="card">
+      <h2>تقویم ۱۰ ساله (۱۴۰۵ تا ۱۴۱۵)</h2>
+      <p style="font-size:11px; color:var(--muted);">هر هفته مستقل ذخیره می‌شود و با تغییر هفته، تیک‌های قبلی پاک نمی‌شوند. نمای ۵۲ هفته سال انتخابی:</p>
+      <div class="row-form" style="margin-bottom:8px;">
+        <select id="hm-year" onchange="renderHeatmap()"></select>
+      </div>
+      <div class="heatmap" id="heatmap-grid"></div>
+    </div>
+    <div class="card">
+      <h2>یادآور و اتصال به آلارم گوشی</h2>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        برای اینکه حتی در زمان بسته بودن مرورگر، گوشی شما سر ساعت زنگ بزند، فایل استاندارد تقویم (<code>.ics</code>) را دانلود کرده و روی Google Calendar یا Apple Calendar باز کنید:
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-teal" onclick="downloadICS()">📅 دانلود آلارم و تقویم (.ics)</button>
+        <button class="btn btn-outline" onclick="requestNotif()">🔔 فعال‌سازی نوتیفیکیشن مرورگر</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>پشتیبان‌گیری دائمی (Export / Import)</h2>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        برای جلوگیری از پاک شدن اطلاعات در صورت پاک کردن کش مرورگر یا تعویض گوشی، هر هفته فایل پشتیبان JSON بگیرید:
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="exportBackup()">⬇️ دانلود پشتیبان JSON</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          ⬆️ بازیابی فایل JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('dash', this)"><span class="ico">📊</span>داشبورد</button>
+  <button class="nav-btn" onclick="switchTab('week', this)"><span class="ico">📅</span>هفتگی</button>
+  <button class="nav-btn" onclick="switchTab('books', this)"><span class="ico">📚</span>کتابخانه</button>
+  <button class="nav-btn" onclick="switchTab('courses', this)"><span class="ico">🎯</span>دوره‌ها</button>
+  <button class="nav-btn" onclick="switchTab('calendar', this)"><span class="ico">⚙️</span>۱۰ ساله و بکاپ</button>
+</nav>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    alert('برای نصب روی گوشی:\nدر اندروید (Chrome): از منوی سه‌نقطه گزینه Install app یا Add to Home screen را بزنید.\nدر آیفون (Safari): دکمه Share و سپس Add to Home Screen را انتخاب کنید.');
+  }
+}
+
+function gregorianToJalali(gy, gm, gd) {
+  const g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+  let gy2 = (gm > 2) ? (gy + 1) : gy;
+  let days = 355666 + (365 * gy) + ~~((gy2 + 3) / 4) - ~~((gy2 + 99) / 100) + ~~((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+  let jy = -1595 + (33 * ~~(days / 12053));
+  days %= 12053;
+  jy += 4 * ~~(days / 1461);
+  days %= 1461;
+  if (days > 365) { jy += ~~((days - 1) / 365); days = (days - 1) % 365; }
+  let jm = (days < 186) ? 1 + ~~(days / 31) : 7 + ~~((days - 186) / 30);
+  let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+  return [jy, jm, jd];
+}
+const jMonths = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const gMonths = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const faDays = ["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+
+function formatJalali(dateObj) {
+  const [jy, jm, jd] = gregorianToJalali(dateObj.getFullYear(), dateObj.getMonth() + 1, dateObj.getDate());
+  return jd + ' ' + jMonths[jm - 1] + ' ' + jy;
+}
+function formatGreg(dateObj) {
+  return dateObj.getDate() + ' ' + gMonths[dateObj.getMonth()];
+}
+function getSaturdayOfWeek(dateObj) {
+  const d = new Date(dateObj);
+  d.setHours(0,0,0,0);
+  const jsDay = d.getDay();
+  const offset = (jsDay + 1) % 7;
+  d.setDate(d.getDate() - offset);
+  return d;
+}
+function getWeekKey(satDate) {
+  const y = satDate.getFullYear();
+  const start = new Date(y, 0, 1);
+  const diff = Math.floor((satDate - start) / 86400000);
+  const wn = Math.ceil((diff + 1) / 7);
+  return 'week_' + y + '_' + wn;
+}
+
+const defaultBusinessTasks = [
+  { id: 'b1', time: '07:00 - 09:00', text: 'بررسی KPIها، ایمیل‌ها و اولویت‌های روز کسب‌وکار' },
+  { id: 'b2', time: '09:00 - 12:00', text: 'بازاریابی، فروش و پیگیری مشتریان' },
+  { id: 'b3', time: '13:00 - 15:30', text: 'مدیریت عملیات، تیم و رفع مشکلات جاری' },
+  { id: 'b4', time: '15:30 - 18:00', text: 'تحقیق و توسعه (R&D) و بهبود محصول/فروشگاه' },
+  { id: 'b5', time: '18:00 - 19:00', text: 'جمع‌بندی روز کاری و برنامه‌ریزی فردا' }
+];
+const defaultEveningTasks = [
+  { id: 'e1', time: '20:30 - 21:15', text: 'زبان انگلیسی (جلسه دوره + لغات و لیسنینگ)' },
+  { id: 'e2', time: '21:30 - 22:00', text: 'مطالعه کتاب (اولویت ۱ و ۲ / زندگی‌نامه)' }
+];
+const defaultWeekendThu = [
+  { id: 't1', time: '09:30 - 11:00', text: 'دوره فیگما (تمرین عملی و عمیق)' },
+  { id: 't2', time: '11:30 - 12:30', text: 'مطالعه عمیق کتاب کارآفرینی و یادداشت‌برداری' },
+  { id: 't3', time: 'بعدازظهر', text: 'استراحت، خانواده و کارهای شخصی' }
+];
+const defaultWeekendFri = [
+  { id: 'f1', time: '09:30 - 11:00', text: 'فیگما / UI-UX (پروژه عملی)' },
+  { id: 'f2', time: '11:30 - 12:30', text: 'کریپتو و بازارهای مالی (یوتیوب هدفمند)' },
+  { id: 'f3', time: '16:00 - 16:30', text: 'جمع‌بندی هفتگی و پشتیبان‌گیری JSON' },
+  { id: 'f4', time: 'عصر و شب', text: 'استراحت کامل و تجدید انرژی' }
+];
+
+const defaultBooks = [
+  { title: 'Oxford Word Skills (Basic)', cat: 'زبان انگلیسی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'Tactics for Listening (Basic)', cat: 'زبان انگلیسی', prio: 1, status: 'شروع‌نشده' },
+  { title: '4000 Essential English Words 1', cat: 'زبان انگلیسی', prio: 1, status: 'شروع‌نشده' },
+  { title: '۵۰۴ واژه مطلقاً ضروری', cat: 'زبان انگلیسی', prio: 2, status: 'شروع‌نشده' },
+  { title: 'عادت‌های اتمی', cat: 'توسعه فردی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'مدیریت توجه', cat: 'بهره‌وری', prio: 1, status: 'شروع‌نشده' },
+  { title: 'تست مامان', cat: 'کارآفرینی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'از صفر به یک', cat: 'کارآفرینی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'سختی کارهای سخت', cat: 'کارآفرینی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'استراتژی اقیانوس آبی', cat: 'استراتژی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'تفکر طراحی در کسب‌وکار', cat: 'UI/UX', prio: 1, status: 'شروع‌نشده' },
+  { title: 'تفکر استراتژیک در کسب‌وکار', cat: 'استراتژی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'نقشه پرواز کسب‌وکارهای کوچک', cat: 'کارآفرینی', prio: 1, status: 'شروع‌نشده' },
+  { title: 'کفش‌باز (فیل نایت)', cat: 'زندگی‌نامه', prio: 1, status: 'شروع‌نشده' },
+  { title: 'خودباوری در خلاقیت', cat: 'خلاقیت', prio: 2, status: 'شروع‌نشده' },
+  { title: 'ذهن استراتژیست', cat: 'استراتژی', prio: 2, status: 'شروع‌نشده' },
+  { title: 'عادات و آداب روزانه بزرگان', cat: 'سبک زندگی', prio: 2, status: 'شروع‌نشده' },
+  { title: 'شراکت استراتژیک', cat: 'مدیریت', prio: 2, status: 'شروع‌نشده' },
+  { title: 'ماتریس دیجیتال', cat: 'کسب‌وکار دیجیتال', prio: 2, status: 'شروع‌نشده' },
+  { title: '۱۳ اشتباه مهلک مدیران', cat: 'مدیریت', prio: 2, status: 'شروع‌نشده' },
+  { title: 'چالش‌های رهبری', cat: 'رهبری تیم', prio: 2, status: 'شروع‌نشده' },
+  { title: 'رهبری (الکس فرگوسن)', cat: 'رهبری تیم', prio: 2, status: 'شروع‌نشده' },
+  { title: 'بالادست', cat: 'حل مسئله', prio: 2, status: 'شروع‌نشده' },
+  { title: 'مدیریت استراتژیک برند', cat: 'برندسازی', prio: 2, status: 'شروع‌نشده' },
+  { title: 'باشگاه پنج صبحی‌ها', cat: 'سبک زندگی', prio: 2, status: 'شروع‌نشده' },
+  { title: 'تفکر سریع و کند', cat: 'تصمیم‌گیری', prio: 2, status: 'شروع‌نشده' },
+  { title: 'دوباره فکر کن', cat: 'روانشناسی', prio: 2, status: 'شروع‌نشده' },
+  { title: 'ساخت آمریکا (سم والتون)', cat: 'زندگی‌نامه', prio: 2, status: 'شروع‌نشده' },
+  { title: 'استعداد نافرمانی', cat: 'خلاقیت', prio: 3, status: 'شروع‌نشده' },
+  { title: 'سیلی واقعیت', cat: 'ذهنیت', prio: 3, status: 'شروع‌نشده' },
+  { title: 'جریان ایده', cat: 'خلاقیت', prio: 3, status: 'شروع‌نشده' },
+  { title: 'قوی سیاه', cat: 'ریسک و مالی', prio: 3, status: 'شروع‌نشده' },
+  { title: 'استیو جابز', cat: 'زندگی‌نامه', prio: 3, status: 'شروع‌نشده' },
+  { title: 'ایلان ماسک', cat: 'زندگی‌نامه', prio: 3, status: 'شروع‌نشده' },
+  { title: 'اصول بازاریابی (کاتلر)', cat: 'مرجع دانشگاهی', prio: 4, status: 'مرجع' },
+  { title: '۱۹۸۴ (جورج اورول)', cat: 'رمان', prio: 4, status: 'شروع‌نشده' }
+];
+
+const defaultCourses = [
+  { name: 'زبان انگلیسی - سطح ۱', unit: 'جلسه', total: 15, done: 0 },
+  { name: 'زبان انگلیسی - سطح ۲', unit: 'جلسه', total: 15, done: 0 },
+  { name: 'زبان انگلیسی - سطح ۳', unit: 'جلسه', total: 15, done: 0 },
+  { name: 'زبان انگلیسی - سطح ۴', unit: 'جلسه', total: 15, done: 0 },
+  { name: 'دوره فیگما (Figma)', unit: 'ساعت', total: 40, done: 0 },
+  { name: 'دوره UI/UX', unit: 'ساعت', total: 100, done: 0 },
+  { name: 'دوره فتوشاپ (Photoshop)', unit: 'ساعت', total: 120, done: 0 },
+  { name: 'کریپتو و بازارهای مالی (یوتیوب)', unit: 'ساعت', total: 30, done: 0 }
+];
+
+let currentSat = getSaturdayOfWeek(new Date());
+let selectedDayIdx = ((new Date()).getDay() + 1) % 7;
+
+function loadJSON(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (err) { return fallback; }
+}
+function saveJSON(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+function getBooks() { return loadJSON('my_books_v2', defaultBooks); }
+function getCourses() { return loadJSON('my_courses_v2', defaultCourses); }
+function getWeekState(weekKey) { return loadJSON(weekKey, { checked: {}, custom: {} }); }
+
+function getTasksForDay(dayIdx, weekKey) {
+  const state = getWeekState(weekKey);
+  const custom = state.custom[dayIdx] || [];
+  let groups = [];
+  if (dayIdx <= 4) {
+    groups.push({ title: '💼 مدیریت کسب‌وکار (۷:۰۰ تا ۱۹:۰۰)', items: defaultBusinessTasks });
+    groups.push({ title: '🚀 رشد فردی، زبان و مطالعه (۱۹:۳۰ تا ۲۲:۰۰)', items: defaultEveningTasks });
+  } else if (dayIdx === 5) {
+    groups.push({ title: '🎯 برنامه پنجشنبه (یادگیری عمیق + استراحت)', items: defaultWeekendThu });
+  } else {
+    groups.push({ title: '🎯 برنامه جمعه (پروژه + جمع‌بندی + استراحت)', items: defaultWeekendFri });
+  }
+  if (custom.length > 0) {
+    groups.push({ title: '➕ تسک‌های اختصاصی شما', items: custom });
+  }
+  return groups;
+}
+
+function renderTodayBanner() {
+  const now = new Date();
+  const dName = faDays[(now.getDay() + 1) % 7];
+  document.getElementById('today-banner').innerText = 'امروز: ' + dName + '، ' + formatJalali(now) + ' (' + formatGreg(now) + ')';
+}
+
+function renderWeek() {
+  const weekKey = getWeekKey(currentSat);
+  const endFri = new Date(currentSat); endFri.setDate(endFri.getDate() + 6);
+  document.getElementById('week-title').innerText = formatJalali(currentSat) + ' تا ' + formatJalali(endFri);
+
+  const daysBar = document.getElementById('days-bar');
+  daysBar.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(currentSat); d.setDate(d.getDate() + i);
+    const pill = document.createElement('div');
+    pill.className = 'day-pill' + (i === selectedDayIdx ? ' active' : '');
+    pill.onclick = () => { selectedDayIdx = i; renderWeek(); };
+    pill.innerHTML = '<div class="d-name">' + faDays[i] + '</div><div class="d-jalali">' + formatJalali(d) + '</div><div class="d-greg">' + formatGreg(d) + '</div>';
+    daysBar.appendChild(pill);
+  }
+
+  const selDate = new Date(currentSat); selDate.setDate(selDate.getDate() + selectedDayIdx);
+  document.getElementById('selected-day-heading').innerText = faDays[selectedDayIdx] + ' — ' + formatJalali(selDate);
+
+  const state = getWeekState(weekKey);
+  const container = document.getElementById('day-tasks-container');
+  container.innerHTML = '';
+  const groups = getTasksForDay(selectedDayIdx, weekKey);
+  groups.forEach(g => {
+    const gt = document.createElement('div');
+    gt.className = 'task-group-title';
+    gt.innerText = g.title;
+    container.appendChild(gt);
+    g.items.forEach(t => {
+      const ck = selectedDayIdx + '_' + t.id;
+      const isDone = !!state.checked[ck];
+      const div = document.createElement('div');
+      div.className = 'task-item' + (isDone ? ' done' : '');
+      div.onclick = () => toggleTask(weekKey, ck);
+      div.innerHTML = '<input type="checkbox"' + (isDone ? ' checked' : '') + ' readonly /><div class="task-text">' + t.text + '<span class="task-time">' + (t.time || 'سفارشی') + '</span></div>';
+      container.appendChild(div);
+    });
+  });
+  renderDashboard();
+}
+
+function toggleTask(weekKey, ck) {
+  const state = getWeekState(weekKey);
+  state.checked[ck] = !state.checked[ck];
+  saveJSON(weekKey, state);
+  renderWeek();
+}
+
+function addCustomTask() {
+  const inp = document.getElementById('custom-task-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const weekKey = getWeekKey(currentSat);
+  const state = getWeekState(weekKey);
+  if (!state.custom[selectedDayIdx]) state.custom[selectedDayIdx] = [];
+  state.custom[selectedDayIdx].push({ id: 'c_' + Date.now(), time: 'سفارشی', text: txt });
+  saveJSON(weekKey, state);
+  inp.value = '';
+  renderWeek();
+}
+
+function shiftWeek(dir) {
+  currentSat.setDate(currentSat.getDate() + (dir * 7));
+  renderWeek();
+}
+function goToday() {
+  currentSat = getSaturdayOfWeek(new Date());
+  selectedDayIdx = ((new Date()).getDay() + 1) % 7;
+  renderWeek();
+}
+
+function renderDashboard() {
+  const weekKey = getWeekKey(currentSat);
+  const state = getWeekState(weekKey);
+  let total = 0, done = 0;
+  for (let i = 0; i < 7; i++) {
+    getTasksForDay(i, weekKey).forEach(g => {
+      g.items.forEach(t => {
+        total++;
+        if (state.checked[i + '_' + t.id]) done++;
+      });
+    });
+  }
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('stat-week-pct').innerText = pct + '%';
+  document.getElementById('bar-week').style.width = pct + '%';
+
+  const books = getBooks();
+  const bDone = books.filter(b => b.status === 'تکمیل‌شده').length;
+  document.getElementById('stat-books-done').innerText = bDone + ' / ' + books.length;
+
+  const dashToday = document.getElementById('dash-today-tasks');
+  dashToday.innerHTML = '';
+  const todayIdx = ((new Date()).getDay() + 1) % 7;
+  const todayKey = getWeekKey(getSaturdayOfWeek(new Date()));
+  const todayState = getWeekState(todayKey);
+  getTasksForDay(todayIdx, todayKey).forEach(g => {
+    g.items.slice(0, 3).forEach(t => {
+      const ck = todayIdx + '_' + t.id;
+      const isDone = !!todayState.checked[ck];
+      const div = document.createElement('div');
+      div.className = 'task-item' + (isDone ? ' done' : '');
+      div.onclick = () => { toggleTask(todayKey, ck); renderDashboard(); };
+      div.innerHTML = '<input type="checkbox"' + (isDone ? ' checked' : '') + ' readonly /><div class="task-text">' + t.text + '<span class="task-time">' + (t.time || '') + '</span></div>';
+      dashToday.appendChild(div);
+    });
+  });
+
+  const dc = document.getElementById('dash-courses');
+  dc.innerHTML = '';
+  getCourses().slice(0, 4).forEach(c => {
+    const p = Math.round((c.done / c.total) * 100);
+    dc.innerHTML += '<div style="margin-bottom:8px; font-size:11px;"><strong>' + c.name + '</strong> (' + c.done + '/' + c.total + ' ' + c.unit + ') - ' + p + '%<div class="progress-bar"><div class="progress-fill" style="width:' + p + '%"></div></div></div>';
+  });
+}
+
+function renderBooks() {
+  const q = (document.getElementById('book-search').value || '').toLowerCase();
+  const fl = document.getElementById('book-filter').value;
+  const books = getBooks();
+  const list = document.getElementById('books-list');
+  list.innerHTML = '';
+  books.forEach((b, idx) => {
+    if (q && !b.title.toLowerCase().includes(q) && !b.cat.toLowerCase().includes(q)) return;
+    if (fl !== 'all' && String(b.prio) !== fl) return;
+    const pCls = 'b-p' + b.prio;
+    const div = document.createElement('div');
+    div.className = 'book-item';
+    div.innerHTML =
+      '<div><div class="book-title">' + b.title + '</div><div class="book-meta">' + b.cat + '</div></div>' +
+      '<div style="display:flex; align-items:center; gap:6px;">' +
+      '<span class="badge ' + pCls + '">اولویت ' + b.prio + '</span>' +
+      '<select onchange="updateBookStatus(' + idx + ', this.value)" style="font-size:10px; padding:4px;">' +
+      '<option' + (b.status==='شروع‌نشده'?' selected':'') + '>شروع‌نشده</option>' +
+      '<option' + (b.status==='در حال مطالعه'?' selected':'') + '>در حال مطالعه</option>' +
+      '<option' + (b.status==='تکمیل‌شده'?' selected':'') + '>تکمیل‌شده</option>' +
+      '<option' + (b.status==='مرجع'?' selected':'') + '>مرجع</option>' +
+      '</select></div>';
+    list.appendChild(div);
+  });
+}
+
+function updateBookStatus(idx, val) {
+  const books = getBooks();
+  books[idx].status = val;
+  saveJSON('my_books_v2', books);
+  renderDashboard();
+}
+
+function addBook() {
+  const title = document.getElementById('new-book-title').value.trim();
+  const prio = Number(document.getElementById('new-book-prio').value);
+  if (!title) return;
+  const books = getBooks();
+  books.unshift({ title: title, cat: 'افزوده‌شده توسط شما', prio: prio, status: 'شروع‌نشده' });
+  saveJSON('my_books_v2', books);
+  document.getElementById('new-book-title').value = '';
+  renderBooks();
+  renderDashboard();
+}
+
+function renderCourses() {
+  const courses = getCourses();
+  const list = document.getElementById('courses-list');
+  list.innerHTML = '';
+  courses.forEach((c, idx) => {
+    const p = Math.round((c.done / c.total) * 100);
+    const div = document.createElement('div');
+    div.style.cssText = 'border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;';
+    div.innerHTML =
+      '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+      '<strong style="font-size:12px;">' + c.name + '</strong>' +
+      '<div style="display:flex; gap:6px; align-items:center;">' +
+      '<button class="btn btn-outline" style="padding:2px 8px;" onclick="chgCourse(' + idx + ', -1)">-</button>' +
+      '<span style="font-size:11px;">' + c.done + '/' + c.total + ' ' + c.unit + '</span>' +
+      '<button class="btn" style="padding:2px 8px;" onclick="chgCourse(' + idx + ', 1)">+</button>' +
+      '</div></div><div class="progress-bar"><div class="progress-fill" style="width:' + p + '%"></div></div>';
+    list.appendChild(div);
+  });
+}
+
+function chgCourse(idx, delta) {
+  const courses = getCourses();
+  courses[idx].done = Math.max(0, Math.min(courses[idx].total, courses[idx].done + delta));
+  saveJSON('my_courses_v2', courses);
+  renderCourses();
+  renderDashboard();
+}
+
+function initHeatmapYears() {
+  const sel = document.getElementById('hm-year');
+  const cy = new Date().getFullYear();
+  sel.innerHTML = '';
+  for (let y = cy; y <= cy + 10; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.innerText = 'سال ' + y + ' (تقویم ۱۰ ساله)';
+    sel.appendChild(opt);
+  }
+  renderHeatmap();
+}
+
+function renderHeatmap() {
+  const y = document.getElementById('hm-year').value;
+  const grid = document.getElementById('heatmap-grid');
+  grid.innerHTML = '';
+  for (let w = 1; w <= 52; w++) {
+    const st = loadJSON('week_' + y + '_' + w, { checked: {} });
+    const count = Object.values(st.checked || {}).filter(Boolean).length;
+    let cls = '';
+    if (count > 20) cls = 'hm-l4';
+    else if (count > 12) cls = 'hm-l3';
+    else if (count > 5) cls = 'hm-l2';
+    else if (count > 0) cls = 'hm-l1';
+    const cell = document.createElement('div');
+    cell.className = 'hm-cell ' + cls;
+    cell.title = 'هفته ' + w + ' سال ' + y + ': ' + count + ' تسک انجام‌شده';
+    cell.innerText = w;
+    grid.appendChild(cell);
+  }
+}
+
+function downloadICS() {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Barname10Sale//FA',
+    'BEGIN:VEVENT',
+    'SUMMARY:یادآور زبان انگلیسی (دوره + لغات)',
+    'DTSTART:20261226T203000',
+    'DTEND:20261226T211500',
+    'RRULE:FREQ=WEEKLY;BYDAY=SA,SU,MO,TU,WE',
+    'BEGIN:VALARM',
+    'TRIGGER:-PT10M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:۱۰ دقیقه تا زمان زبان انگلیسی',
+    'END:VALARM',
+    'END:VEVENT',
+    'BEGIN:VEVENT',
+    'SUMMARY:یادآور مطالعه کتاب (اولویت ۱ و ۲)',
+    'DTSTART:20261226T213000',
+    'DTEND:20261226T220000',
+    'RRULE:FREQ=WEEKLY;BYDAY=SA,SU,MO,TU,WE',
+    'BEGIN:VALARM',
+    'TRIGGER:-PT5M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:زمان مطالعه کتاب شبانه',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'barname_alarms.ics';
+  a.click();
+}
+
+function requestNotif() {
+  if (!('Notification' in window)) return alert('مرورگر شما از نوتیفیکیشن پشتیبانی نمی‌کند.');
+  Notification.requestPermission().then(p => {
+    alert(p === 'granted' ? 'نوتیفیکیشن با موفقیت فعال شد!' : 'اجازه نوتیفیکیشن داده نشد.');
+  });
+}
+
+function exportBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    data[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'barname_backup_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      Object.keys(obj).forEach(k => localStorage.setItem(k, obj[k]));
+      alert('پشتیبان با موفقیت بازیابی شد!');
+      renderWeek(); renderBooks(); renderCourses(); renderHeatmap();
+    } catch (err) {
+      alert('فایل پشتیبان نامعتبر است.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (name === 'books') renderBooks();
+  if (name === 'courses') renderCourses();
+  if (name === 'calendar') renderHeatmap();
+}
+
+renderTodayBanner();
+renderWeek();
+renderBooks();
+renderCourses();
+initHeatmapYears();
+</script>
+</body>
+</html>
